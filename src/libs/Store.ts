@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { query, run } from '@/libs/Database';
 import type { SqlValue } from '@/libs/Database';
 import type {
@@ -10,6 +11,8 @@ import type {
   MemberRow,
   Post,
 } from '@/models/Schema';
+import { parseFields } from '@/utils/FormFields';
+import { widgetsSchema } from '@/utils/Widgets';
 
 type SqlRow = Record<string, unknown>;
 type Field = [string, SqlValue];
@@ -26,21 +29,21 @@ function date(value: unknown) {
   return typeof value === 'string' && value ? new Date(value) : null;
 }
 
-function parseJson<T>(value: unknown, fallback: T): T {
+const answersSchema = z.record(z.string(), z.string());
+
+function parseJson(value: unknown): unknown {
   if (typeof value !== 'string') {
-    return fallback;
+    return null;
   }
   try {
-    const parsed: unknown = JSON.parse(value);
-    // The database stores each structured field in its expected shape.
-    return parsed as T;
+    return JSON.parse(value);
   } catch {
-    return fallback;
+    return null;
   }
 }
 
 function parseTags(value: unknown): string[] {
-  const tags = parseJson<unknown>(value, []);
+  const tags = parseJson(value);
   return Array.isArray(tags) ? tags.filter((tag): tag is string => typeof tag === 'string') : [];
 }
 
@@ -111,7 +114,7 @@ function toForm(row: SqlRow): FormRow {
     name: string(row.name),
     slug: string(row.slug),
     description: string(row.description),
-    fields: parseJson(row.fields, []),
+    fields: parseFields(string(row.fields)) ?? [],
     isOpen: String(number(row.is_open)) === '1' ? 'true' : 'false',
     createdAt: new Date(string(row.created_at)),
   };
@@ -121,7 +124,7 @@ function toSubmission(row: SqlRow): FormSubmission {
   return {
     id: string(row.id),
     formId: string(row.form_id),
-    answers: parseJson(row.answers, {}),
+    answers: answersSchema.safeParse(parseJson(row.answers)).data ?? {},
     submittedAt: new Date(string(row.submitted_at)),
   };
 }
@@ -144,7 +147,7 @@ function toJoinApplication(row: SqlRow): JoinApplication {
 function toDashboard(row: SqlRow): Dashboard {
   return {
     userId: string(row.user_id),
-    widgets: parseJson(row.widgets, []),
+    widgets: widgetsSchema.safeParse(parseJson(row.widgets)).data ?? [],
     updatedAt: new Date(string(row.updated_at)),
   };
 }

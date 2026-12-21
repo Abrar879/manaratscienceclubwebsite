@@ -4,8 +4,11 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./src/libs/I18n.ts');
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   poweredByHeader: false,
   reactStrictMode: true,
+  // PGlite resolves its wasm and data files relative to its own package at runtime.
+  serverExternalPackages: ['@electric-sql/pglite'],
   images: {
     // Public uploads are read straight from the Tigris content domain for their bucket.
     remotePatterns: [{ protocol: 'https', hostname: '**.t3.tigrisfiles.io' }],
