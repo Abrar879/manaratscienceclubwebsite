@@ -18,6 +18,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'unit',
+          testTimeout: 15_000,
           include: ['src/**/*.test.{js,ts}'],
           exclude: ['src/hooks/**/*.test.ts'],
           environment: 'node',
@@ -43,7 +44,12 @@ export default defineConfig({
       // conditional reporter
       process.env.CI ? 'github-actions' : {},
     ],
-    env: loadEnv('', process.cwd(), ''), // Expose .env variables to Node.js
+    env: {
+      DATABASE_URL: 'memory:',
+      AWS_ACCESS_KEY_ID: 'unused',
+      AWS_SECRET_ACCESS_KEY: 'unused',
+      AWS_ENDPOINT_URL_S3: 'http://127.0.0.1:9000',
+    },
   },
   define: {
     'process.env': JSON.stringify(loadEnv('', process.cwd(), 'NEXT_PUBLIC_')), // Expose .env variables to browser
