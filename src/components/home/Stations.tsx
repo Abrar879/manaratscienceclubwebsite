@@ -9,6 +9,28 @@ const { now } = Date;
 const utc = Date.UTC;
 const dateFormat = (date: Date, options: Intl.DateTimeFormatOptions) =>
   date.toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', ...options });
+function Sprite(props: { name: string }) {
+  return (
+    <div className="sprite" data-art={props.name} aria-hidden="true">
+      <i />
+      <i />
+      <div className="sprite-shadow" />
+      <div className="sprite-figure">
+        {[0, 1].map((frame) => (
+          <Image
+            key={frame}
+            alt=""
+            unoptimized
+            width={56}
+            height={48}
+            src={`/pixel/${props.name}${frame}.png`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Month(props: { dates: Date[]; start: Date }) {
   const month = dateFormat(props.start, { month: 'long', year: 'numeric' });
   const year = Number(dateFormat(props.start, { year: 'numeric' }));
@@ -21,8 +43,8 @@ function Month(props: { dates: Date[]; start: Date }) {
       .map((d) => Number(dateFormat(d, { day: 'numeric' }))),
   );
   return (
-    <aside className="obs-month">
-      <span className="obs-label">{month}</span>
+    <aside className="sky-month">
+      <span className="sky-label">{month}</span>
       <div>
         {Array.from({ length: 7 }, (_, i) => (
           <b key={i}>{dateFormat(new Date(utc(2025, 5, 1 + i)), { weekday: 'short' })}</b>
@@ -50,12 +72,13 @@ export async function Stations() {
   const board = (upcoming.length ? upcoming : events.toReversed()).slice(0, 4);
   return (
     <>
-      <section id="about" className="obs-station">
+      <section id="about" className="sky-station">
+        <Sprite name="about" />
         <article>
-          <span className="obs-label">01 / {t('about_eyebrow')}</span>
+          <span className="sky-label">01 / {t('about_eyebrow')}</span>
           <h2>{t.rich('about_title', { mark: (text) => <em>{text}</em> })}</h2>
           <p>{t('about_body_one')}</p>
-          <span className="obs-year">2016</span>
+
           <dl>
             {site.leadership.map(([name, role]) => (
               <div key={name}>
@@ -64,36 +87,38 @@ export async function Stations() {
               </div>
             ))}
           </dl>
-          <Link className="obs-link" href="/members">
+          <Link className="sky-link" href="/members">
             {t('members')} {members.length > 0 && `(${members.length})`} ↗
           </Link>
         </article>
       </section>
-      <section id="divisions" className="obs-station">
+      <section id="divisions" className="sky-station">
         <article>
-          <span className="obs-label">02 / {t('divisions_eyebrow')}</span>
+          <span className="sky-label">02 / {t('divisions_eyebrow')}</span>
           <h2>{t('divisions_title')}</h2>
-          {site.divisions.map((division, index) => (
-            <details key={division.slug} name="division" data-division={index}>
-              <summary aria-controls={division.slug}>
-                <small className="obs-label">0{index + 1}</small>
-                {division.name}
-              </summary>
-              <div id={division.slug}>
-                <p>{t(`division_${division.slug}_body`)}</p>
-                <strong>
-                  {t('division_led_by')} {division.lead.name}
-                </strong>
-              </div>
-            </details>
-          ))}
+          <div className="sky-teams">
+            {site.divisions.map((division, index) => (
+              <details key={division.slug} name="division" data-division={index}>
+                <summary aria-controls={division.slug}>
+                  <Sprite name={division.art} />
+                  <span>{division.name}</span>
+                </summary>
+                <div id={division.slug}>
+                  <p>{t(`division_${division.slug}_body`)}</p>
+                  <strong>
+                    {t('division_led_by')} {division.lead.name}
+                  </strong>
+                </div>
+              </details>
+            ))}
+          </div>
         </article>
       </section>
-      <section id="calendar" className="obs-station">
+      <section id="calendar" className="sky-station">
         <article>
-          <span className="obs-label">03 / {t('events_eyebrow')}</span>
+          <span className="sky-label">03 / {t('events_eyebrow')}</span>
           <h2>{t(upcoming.length ? 'events_title' : 'past')}</h2>
-          <div className="obs-schedule">
+          <div className="sky-schedule">
             <div>
               {board.map((event, index) => (
                 <details name="event" key={event.id}>
@@ -119,16 +144,16 @@ export async function Stations() {
             </div>
             <Month dates={events.map((e) => e.startsAt)} start={board[0]?.startsAt ?? new Date()} />
           </div>
-          <Link className="obs-link" href="/events">
+          <Link className="sky-link" href="/events">
             {t('events_cta')} ↗
           </Link>
         </article>
       </section>
       <section id="festival">
-        <div className="obs-fest">
-          <span className="obs-label">04 / {t('stemfest_eyebrow')}</span>
+        <div className="sky-fest">
+          <span className="sky-label">04 / {t('stemfest_eyebrow')}</span>
           <h2>{t('stemfest_title')}</h2>
-          <section className="obs-strip" aria-label={t('stemfest_title')}>
+          <section className="sky-strip" aria-label={t('stemfest_title')}>
             {Object.entries(recapHeadline)
               .slice(0, 8)
               .map(([key, n], i) => (
@@ -142,40 +167,27 @@ export async function Stations() {
                 />
               ))}
           </section>
-          <div className="obs-track" />
-          <Link href="/stemfest" className="obs-link">
+
+          <Link href="/stemfest" className="sky-link">
             {t('festival_link')} ↗
           </Link>
         </div>
       </section>
-      <section id="journal" className="obs-station">
+      <section id="journal" className="sky-station">
+        <Sprite name="journal" />
         <article>
-          <span className="obs-label">05 / {t('journal_eyebrow')}</span>
+          <span className="sky-label">05 / {t('journal_eyebrow')}</span>
           <h2>{t('journal_title')}</h2>
           {posts.slice(0, 3).map((post) => (
-            <Link className="obs-entry" key={post.id} href={`/journal/${post.slug}`}>
+            <Link className="sky-entry" key={post.id} href={`/journal/${post.slug}`}>
               <h3>{post.title} ↗</h3>
               <p>{post.excerpt}</p>
             </Link>
           ))}
           {!posts.length && <p>{t('journal_empty')}</p>}
-          <Link href="/journal" className="obs-link">
+          <Link href="/journal" className="sky-link">
             {t('journal_cta')} ↗
           </Link>
-        </article>
-      </section>
-      <section id="join">
-        <div className="obs-gate" />
-        <article>
-          <span className="obs-label">06 / {t('callout_eyebrow')}</span>
-          <h2>{t('callout_title')}</h2>
-          <p>{t('callout_lede')}</p>
-          <Link className="obs-btn" href="/join">
-            {t('callout_cta')} ↗
-          </Link>
-          <a href="#top" className="obs-label">
-            ↑ {t('top')}
-          </a>
         </article>
       </section>
     </>

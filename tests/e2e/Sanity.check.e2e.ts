@@ -4,7 +4,7 @@ test.describe('Sanity', () => {
   test('displays the landing hero', async ({ page }) => {
     await page.goto('/');
     await expect(
-      page.getByRole('heading', { level: 1, name: 'A beacon of knowledge & innovation.' }),
+      page.getByRole('heading', { level: 1, name: 'Where curiosity meets creativity.' }),
     ).toBeVisible();
   });
 

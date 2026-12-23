@@ -38,7 +38,7 @@ export default async function ProfilePage(props: {
 
   return (
     <PublicPage>
-      <PageHeader eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHeader art="it0" eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
       {params.saved && <output className="notice success">{t('saved')}</output>}
       <Grid columns={{ minWidth: 320, max: 2 }} gap={6} align="start">
         <Card padding={5} maxWidth={680} className="msc-form-card">

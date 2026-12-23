@@ -1,9 +1,11 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { Env } from './src/libs/Env';
 
 const withNextIntl = createNextIntlPlugin('./src/libs/I18n.ts');
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: Env.NEXT_PUBLIC_APP_URL ? [new URL(Env.NEXT_PUBLIC_APP_URL).hostname] : [],
   devIndicators: false,
   poweredByHeader: false,
   reactStrictMode: true,

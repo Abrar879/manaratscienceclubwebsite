@@ -26,7 +26,7 @@ export default async function MembersPage() {
   const leadership = currentLeadership(roster);
   return (
     <PublicPage>
-      <PageHeader eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHeader art="astronaut" eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
       {roster.length === 0 ? (
         <section className="msc-empty">
           <p className="msc-empty__body">{t('empty')}</p>

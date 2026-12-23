@@ -1,38 +1,32 @@
-import { Heading } from '@astryxdesign/core/Heading';
-import { HStack } from '@astryxdesign/core/HStack';
-import { Text } from '@astryxdesign/core/Text';
-import type { ReactNode } from 'react';
+import Image from 'next/image';
 
-/**
- * Shared page opener with eyebrow, display title, lede, and optional actions.
- * @param props - Header copy and actions.
- * @returns The page header.
- */
 export function PageHeader(props: {
   eyebrow: string;
   title: string;
   lede: string;
-  actions?: ReactNode;
+  art:
+    | 'calendar'
+    | 'journal0'
+    | 'astronaut'
+    | 'pack'
+    | 'trophy'
+    | 'engineering0'
+    | 'it0'
+    | 'academic0'
+    | 'mark';
+  actions?: React.ReactNode;
 }) {
   return (
-    <header className="msc-page-head">
-      <HStack gap={2} vAlign="center">
-        <span className="msc-eyebrow__dot" aria-hidden="true" />
-        <Text type="label" weight="semibold" color="secondary">
-          {props.eyebrow}
-        </Text>
-      </HStack>
-      <Heading level={1} type="display-2" textWrap="balance">
-        {props.title}
-      </Heading>
-      <Text type="large" color="secondary">
-        {props.lede}
-      </Text>
-      {props.actions && (
-        <HStack gap={2} wrap="wrap">
-          {props.actions}
-        </HStack>
-      )}
+    <header className="page-sky">
+      <div className="page-sky-copy">
+        <span className="sky-label">{props.eyebrow}</span>
+        <h1>{props.title}</h1>
+        {props.lede && <p>{props.lede}</p>}
+        {props.actions}
+      </div>
+      <div className="page-sky-art" aria-hidden="true">
+        <Image src={`/pixel/${props.art}.png`} width={224} height={192} unoptimized alt="" />
+      </div>
     </header>
   );
 }
