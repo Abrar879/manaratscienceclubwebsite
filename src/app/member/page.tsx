@@ -29,6 +29,7 @@ export default async function MemberPage(props: { searchParams: Promise<{ joined
   return (
     <PublicPage>
       <PageHeader
+        art="engineering0"
         eyebrow={t('eyebrow')}
         title={t('title', { name: user.name.split(' ')[0] ?? user.name })}
         lede={t('lede')}

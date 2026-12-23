@@ -4,6 +4,7 @@ import { HStack } from '@astryxdesign/core/HStack';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
 import { getTranslations } from 'next-intl/server';
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { PublicPage } from '@/components/PageFrame';
 
@@ -18,6 +19,7 @@ export async function AuthPanel(props: { children: ReactNode }) {
     <PublicPage>
       <Grid columns={{ minWidth: 340, max: 2 }} gap={0} className="msc-auth">
         <VStack gap={3} justify="center" className="msc-auth__intro">
+          <Image unoptimized width={168} height={144} src="/pixel/engineering0.png" alt="" />
           <HStack gap={2} vAlign="center">
             <span className="msc-eyebrow__dot" aria-hidden="true" />
             <Text type="label" weight="semibold" color="secondary">

@@ -19,11 +19,11 @@ export default async function JournalPage() {
   const posts = await publishedPosts();
   return (
     <PublicPage>
-      <PageHeader eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHeader art="journal0" eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
       {posts.length === 0 ? (
         <section className="msc-empty">
           <p className="msc-empty__body">{t('empty')}</p>
-          <Button label={t('empty_cta')} variant="ghost" href="/admin/journal" />
+          <Button label={t('events_cta')} variant="ghost" href="/events" />
         </section>
       ) : (
         <Grid columns={{ minWidth: 260, max: 3 }} gap={5}>

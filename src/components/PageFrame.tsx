@@ -36,7 +36,7 @@ export function PageBand(props: {
  */
 export function PublicPage(props: { children: ReactNode }) {
   return (
-    <main>
+    <main className="sky-page">
       <Section variant="transparent" padding={0}>
         <VStack gap={8} className="msc-band">
           {props.children}

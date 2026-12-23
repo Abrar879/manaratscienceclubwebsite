@@ -84,7 +84,12 @@ export default async function PublicFormPage(props: {
   const open = form.isOpen === 'true';
   return (
     <PublicPage>
-      <PageHeader eyebrow={t('eyebrow')} title={form.name} lede={form.description ?? ''} />
+      <PageHeader
+        art="academic0"
+        eyebrow={t('eyebrow')}
+        title={form.name}
+        lede={form.description ?? ''}
+      />
       {query.success && <output className="notice success">{t('success')}</output>}
       {query.error === 'missing' && (
         <p className="notice error" role="alert">

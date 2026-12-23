@@ -17,7 +17,7 @@ export default async function EventsPage() {
   const events = await publishedEvents();
   return (
     <PublicPage>
-      <PageHeader eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHeader art="calendar" eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
       <EventsCalendar events={events} />
     </PublicPage>
   );

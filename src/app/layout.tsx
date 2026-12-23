@@ -12,7 +12,8 @@ import {
 import '@/styles/global.css';
 import '@/styles/admin.css';
 import '@/styles/home.css';
-import '@/styles/home-observatory.css';
+import '@/styles/sky.css';
+import '@/styles/pages.css';
 import { MscLinkProvider } from '@/components/MscLinkProvider';
 import { SiteFooter, SiteHeader } from '@/components/SiteShell';
 import { mscTheme } from '@/themes/msc/msc';

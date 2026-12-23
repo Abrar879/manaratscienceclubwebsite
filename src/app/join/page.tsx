@@ -46,7 +46,7 @@ export default async function JoinPage(props: {
 
   return (
     <PublicPage>
-      <PageHeader eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHeader art="pack" eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
       {query.success === '1' ? (
         <Card padding={5} maxWidth={680} className="msc-form-card">
           <VStack gap={4}>

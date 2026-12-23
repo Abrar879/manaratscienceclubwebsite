@@ -1,7 +1,4 @@
-import { Grid } from '@astryxdesign/core/Grid';
 import { HStack } from '@astryxdesign/core/HStack';
-import { Text } from '@astryxdesign/core/Text';
-import { VStack } from '@astryxdesign/core/VStack';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { MobileMenu } from '@/components/MobileMenu';
@@ -45,13 +42,16 @@ export async function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <Link className="msc-nav__link" href={accountHref}>
+          <Link className="msc-nav__link msc-account" href={accountHref}>
             {accountLabel}
+          </Link>
+          <Link className="msc-sky-join" href="/join">
+            {t('footer_join')} <span aria-hidden="true">↗</span>
           </Link>
         </HStack>
         <MobileMenu
           label={t('menu')}
-          links={links}
+          links={[...links, { href: '/join', label: t('footer_join') }]}
           accountHref={accountHref}
           accountLabel={accountLabel}
         />
@@ -60,74 +60,53 @@ export async function SiteHeader() {
   );
 }
 
-/**
- * Dark closing band: brand, three link groups, and one bottom line.
- * @returns The shared site footer.
- */
+/** Shared navigation above the valley at the end of each page. */
 export async function SiteFooter() {
   const t = await getTranslations('Shell');
   return (
     <footer className="msc-footer">
-      <VStack gap={8} className="msc-container">
-        <Grid columns={{ minWidth: 200, max: 4 }} gap={6}>
-          <VStack gap={2} className="msc-footer__brand">
-            <HStack gap={2} vAlign="center">
-              <span className="msc-brand__mark" aria-hidden="true">
-                {t('short_name')}
-              </span>
-              <span className="msc-footer__name">{t('name')}</span>
-            </HStack>
-            <p className="msc-footer__desc">{t('tagline')}</p>
-            <p className="msc-footer__address">
-              {t('school')}
-              <br />
-              {t('address')}
-            </p>
-          </VStack>
-          <nav className="msc-footer__col" aria-label={t('footer_explore')}>
-            <span className="msc-footer__label">{t('footer_explore')}</span>
-            <Link className="msc-footer__link" href="/events">
-              {t('nav_events')}
-            </Link>
-            <Link className="msc-footer__link" href="/stemfest">
-              {t('nav_stemfest')}
-            </Link>
-            <Link className="msc-footer__link" href="/journal">
-              {t('nav_journal')}
-            </Link>
-            <Link className="msc-footer__link" href="/members">
-              {t('nav_members')}
-            </Link>
-          </nav>
-          <nav className="msc-footer__col" aria-label={t('footer_club')}>
-            <span className="msc-footer__label">{t('footer_club')}</span>
-            <Link className="msc-footer__link" href="/#divisions">
-              {t('nav_divisions')}
-            </Link>
-            <Link className="msc-footer__link" href="/forms/volunteer">
-              {t('nav_volunteer')}
-            </Link>
-            <Link className="msc-footer__link" href="/join">
-              {t('footer_join')}
-            </Link>
-          </nav>
-          <nav className="msc-footer__col" aria-label={t('footer_contact')}>
-            <span className="msc-footer__label">{t('footer_contact')}</span>
-            <Link className="msc-footer__link" href={`mailto:${t('email')}`}>
-              {t('email')}
-            </Link>
-            <p className="msc-footer__desc">{t('footer_contact_note')}</p>
-          </nav>
-        </Grid>
-        <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap" className="msc-footer__bottom">
-          <Text type="supporting" color="inherit">
-            {t('footer_line', { year: new Date().getFullYear(), name: t('name') })}
-          </Text>
-          <Text type="supporting" color="inherit">
-            {t('footer_note')}
-          </Text>
-        </HStack>
-      </VStack>
+      <div className="sky-gate" aria-hidden="true">
+        <i />
+        <i />
+      </div>
+      <div className="foot-map">
+        <div className="foot-brand">
+          <Link href="/">
+            <span className="msc-brand__mark" aria-hidden="true" />
+            {t('name')}
+          </Link>
+          <p>{t('tagline')}</p>
+          <Link href="/join" className="sky-button">
+            {t('footer_join')} <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <nav aria-label={t('footer_explore')}>
+          <strong>{t('footer_explore')}</strong>
+          <Link href="/#divisions">{t('nav_divisions')}</Link>
+          <Link href="/events">{t('nav_events')}</Link>
+          <Link href="/stemfest">{t('nav_stemfest')}</Link>
+          <Link href="/journal">{t('nav_journal')}</Link>
+        </nav>
+        <nav aria-label={t('footer_club')}>
+          <strong>{t('footer_club')}</strong>
+          <Link href="/members">{t('nav_members')}</Link>
+          <Link href="/forms/volunteer">{t('nav_volunteer')}</Link>
+          <Link href="/member">{t('account')}</Link>
+        </nav>
+        <div>
+          <strong>{t('footer_contact')}</strong>
+          <a href={`mailto:${t('email')}`}>{t('email')} ↗</a>
+          <p>
+            {t('school')}
+            <br />
+            {t('address')}
+          </p>
+        </div>
+      </div>
+      <div className="foot-line">
+        <small>{t('footer_line', { year: new Date().getFullYear(), name: t('name') })}</small>
+        <a href="#main">{t('footer_top')} ↑</a>
+      </div>
     </footer>
   );
 }
