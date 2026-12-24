@@ -61,7 +61,7 @@ html {
     white-space: nowrap;
     transition: background 0.18s;
   }
-  .msc-nav__link:nth-child(5) {
+  .msc-nav__link:has(+ .msc-account) {
     border-right: 1px solid var(--sky-line);
   }
   .msc-account {
@@ -87,7 +87,7 @@ html {
     border-radius: 4px;
     font-family: inherit;
   }
-  @media (max-width: 990px) {
+  @media (max-width: 1180px) {
     .msc-nav {
       display: none;
     }

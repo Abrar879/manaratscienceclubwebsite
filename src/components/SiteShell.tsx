@@ -24,6 +24,7 @@ export async function SiteHeader() {
     { href: '/stemfest', label: t('nav_stemfest') },
     { href: '/journal', label: t('nav_journal') },
     { href: '/members', label: t('nav_members') },
+    { href: '/gallery', label: t('nav_gallery') },
   ];
   return (
     <header className="msc-header">
@@ -60,7 +61,10 @@ export async function SiteHeader() {
   );
 }
 
-/** Shared navigation above the valley at the end of each page. */
+/**
+ * Shared navigation above the valley at the end of each page.
+ * @returns The site footer.
+ */
 export async function SiteFooter() {
   const t = await getTranslations('Shell');
   return (
@@ -90,6 +94,7 @@ export async function SiteFooter() {
         <nav aria-label={t('footer_club')}>
           <strong>{t('footer_club')}</strong>
           <Link href="/members">{t('nav_members')}</Link>
+          <Link href="/gallery">{t('nav_gallery')}</Link>
           <Link href="/forms/volunteer">{t('nav_volunteer')}</Link>
           <Link href="/member">{t('account')}</Link>
         </nav>

@@ -10,6 +10,7 @@
     "address": "Gulshan, Dhaka-1212",
     "email": "info@manaratscience.club",
     "nav_members": "Members",
+    "nav_gallery": "Gallery",
     "nav_journal": "Journal",
     "nav_events": "Events",
     "nav_stemfest": "STEM Fest",
@@ -173,10 +174,21 @@
     "year_heading": "{year} cohort",
     "year_unspecified": "Year not set"
   },
+  "GalleryPage": {
+    "title": "Club gallery",
+    "description": "Browse portraits of Manarat Science Club members by division.",
+    "leadership": "Leadership"
+  },
   "GalleryWall": {
+    "deck": "Deck",
+    "grid": "Grid",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "select": "Show {name}",
+    "position": "{name}, photo {index} of {total}",
     "aria": "Photo wall of the club roster",
     "filters_aria": "Filter photos by division",
-    "all_groups": "Everyone",
+    "all_groups": "All divisions",
     "count": "{count, plural, one {# photo} other {# photos}}",
     "open": "Open the photo of {name}",
     "photo_alt": "Portrait of {name}",

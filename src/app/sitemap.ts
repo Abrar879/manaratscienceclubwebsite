@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '',
     '/members',
+    '/gallery',
     '/journal',
     '/stemfest',
     '/forms/volunteer',
