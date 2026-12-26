@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/stemfest',
     '/forms/volunteer',
     '/join',
+    '/privacy',
+    '/terms',
     '/sign-in',
     '/sign-up',
   ].map((path) => ({

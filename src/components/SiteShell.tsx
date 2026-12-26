@@ -1,7 +1,7 @@
 import { HStack } from '@astryxdesign/core/HStack';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { MobileMenu } from '@/components/MobileMenu';
+import { SiteNavigation } from '@/components/SiteNavigation';
 import { getSessionUser } from '@/libs/Auth';
 
 /**
@@ -18,14 +18,6 @@ export async function SiteHeader() {
     accountHref = staff ? '/admin' : '/member';
     accountLabel = staff ? t('admin') : t('account');
   }
-  const links = [
-    { href: '/#divisions', label: t('nav_divisions') },
-    { href: '/events', label: t('nav_events') },
-    { href: '/stemfest', label: t('nav_stemfest') },
-    { href: '/journal', label: t('nav_journal') },
-    { href: '/members', label: t('nav_members') },
-    { href: '/gallery', label: t('nav_gallery') },
-  ];
   return (
     <header className="msc-header">
       <HStack gap={4} vAlign="center" hAlign="between" className="msc-header__inner msc-container">
@@ -37,25 +29,7 @@ export async function SiteHeader() {
             <span className="msc-brand__name">{t('name')}</span>
           </span>
         </Link>
-        <HStack gap={1} vAlign="center" className="msc-nav">
-          {links.map((link) => (
-            <Link key={link.href} className="msc-nav__link" href={link.href}>
-              {link.label}
-            </Link>
-          ))}
-          <Link className="msc-nav__link msc-account" href={accountHref}>
-            {accountLabel}
-          </Link>
-          <Link className="msc-sky-join" href="/join">
-            {t('footer_join')} <span aria-hidden="true">↗</span>
-          </Link>
-        </HStack>
-        <MobileMenu
-          label={t('menu')}
-          links={[...links, { href: '/join', label: t('footer_join') }]}
-          accountHref={accountHref}
-          accountLabel={accountLabel}
-        />
+        <SiteNavigation accountHref={accountHref} accountLabel={accountLabel} />
       </HStack>
     </header>
   );
@@ -110,6 +84,8 @@ export async function SiteFooter() {
       </div>
       <div className="foot-line">
         <small>{t('footer_line', { year: new Date().getFullYear(), name: t('name') })}</small>
+        <Link href="/privacy">{t('privacy')}</Link>
+        <Link href="/terms">{t('terms')}</Link>
         <a href="#main">{t('footer_top')} ↑</a>
       </div>
     </footer>

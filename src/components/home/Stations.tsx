@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import Link from 'next/link';
+import { FestivalPhotos } from '@/components/home/FestivalPhotos';
 import { site } from '@/data/site';
 import { recapHeadline } from '@/data/stemfestRecap';
 import { allMembers, publishedEvents, publishedPosts } from '@/libs/Content';
@@ -149,27 +150,28 @@ export async function Stations() {
           </Link>
         </article>
       </section>
-      <section id="festival">
-        <div className="sky-fest">
+      <section id="festival" className="sky-fest" aria-label={t('stemfest_title')}>
+        <header>
           <span className="sky-label">04 / {t('stemfest_eyebrow')}</span>
-          <h2>{t('stemfest_title')}</h2>
-          <section className="sky-strip" aria-label={t('stemfest_title')}>
-            {Object.entries(recapHeadline)
-              .slice(0, 8)
-              .map(([key, n], i) => (
-                <Image
-                  key={key}
-                  src={`/home/fest-${i}.webp`}
-                  alt={`${n} ${t(`recap.${key}`)}`}
-                  unoptimized
-                  width={1200}
-                  height={800}
-                />
-              ))}
-          </section>
-
-          <Link href="/stemfest" className="sky-link">
-            {t('festival_link')} ↗
+          <h2>
+            {t.rich('festival_display', {
+              br: () => <br />,
+              year: (year) => <span>{year}</span>,
+            })}
+          </h2>
+        </header>
+        <FestivalPhotos />
+        <div>
+          <dl aria-label={t('fest_stats')}>
+            {(['entries', 'schools', 'volunteers'] as const).map((key) => (
+              <div key={key}>
+                <dt>{t(`recap.${key}`)}</dt>
+                <dd>{recapHeadline[key].toLocaleString('en-GB')}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/stemfest" className="sky-button">
+            {t('festival_link')} <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>

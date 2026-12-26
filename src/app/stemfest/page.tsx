@@ -1,5 +1,3 @@
-import { existsSync } from 'node:fs';
-import path from 'node:path';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import type { Metadata } from 'next';
@@ -31,9 +29,6 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function StemFestPage() {
   const t = await getTranslations('StemFestPage');
-  const photos = stemFestPhotos.filter((photo) =>
-    existsSync(path.join(process.cwd(), 'public', photo.src)),
-  );
   return (
     <PublicPage>
       <PageHeader art="trophy" eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
@@ -42,10 +37,10 @@ export default async function StemFestPage() {
         <header className="msc-fest-gallery-head">
           <Heading level={2}>{t('gallery_title')}</Heading>
           <Text type="large" color="secondary">
-            {t(photos.length ? 'gallery_lede' : 'gallery_empty')}
+            {t('gallery_lede')}
           </Text>
         </header>
-        {photos.length > 0 && <StemFestGallery photos={photos} />}
+        <StemFestGallery photos={stemFestPhotos} />
       </section>
       <JoinCallout
         eyebrow={t('callout_eyebrow')}

@@ -1,57 +1,60 @@
-/**
- * STEM Fest 2026 photo archive. The albums mirror the folders exported from the
- * school drive; every frame is served from `public/stemfestpictures`.
- */
-
-const STEM_FEST_ROOT = '/stemfestpictures/drive-download-20261203T073015Z-1-001';
+const root = 'https://msc-public.t3.tigrisfiles.io/stemfest';
+const first = `${root}/drive-download-20261203T073015Z-1-001`;
+const second = `${root}/drive-download-20261203T073141Z-1-001`;
 
 export const stemFestAlbums = [
   {
     id: 'project-displays',
-    folder: 'Pic of project displays',
     tone: 'red',
     files: [
-      'Copy of PIARU- (53).JPG',
-      'Copy of PIARU- (57).JPG',
-      'Copy of PIARU- (74).JPG',
-      'Copy of PIARU- (86).JPG',
-      'Copy of PIARU- (91).JPG',
-      'Copy of PIARU- (99).JPG',
-      'Copy of PIARU- (127).JPG',
-      'Copy of PIARU- (152).JPG',
-      'Copy of IMG_9346.JPG',
+      `${first}/Pic of project displays/Copy of PIARU- (53).JPG`,
+      `${first}/Pic of project displays/Copy of PIARU- (57).JPG`,
+      `${first}/Pic of project displays/Copy of PIARU- (74).JPG`,
+      `${first}/Pic of project displays/Copy of PIARU- (86).JPG`,
+      `${first}/Pic of project displays/Copy of PIARU- (91).JPG`,
+      `${first}/Pic of project displays/Copy of PIARU- (99).JPG`,
+      `${first}/Pic of project displays/Copy of PIARU- (127).JPG`,
+      `${first}/Pic of project displays/Copy of PIARU- (152).JPG`,
+      `${first}/Pic of project displays/Copy of IMG_9346.JPG`,
+      `${second}/Project Display/IMG_9366.JPG`,
+      `${second}/Project Display/IMG_9872.JPG`,
     ],
   },
   {
     id: 'esports',
-    folder: 'Pic of esports',
     tone: 'blue',
-    files: ['Copy of 3H5A3683.JPG', 'Copy of 3H5A3688.JPG', 'Copy of 3H5A3691.JPG'],
+    files: [
+      `${first}/Pic of esports/Copy of 3H5A3683.JPG`,
+      `${first}/Pic of esports/Copy of 3H5A3688.JPG`,
+      `${first}/Pic of esports/Copy of 3H5A3691.JPG`,
+      `${second}/Esports/IMG_9903.JPG`,
+    ],
   },
   {
     id: 'committee',
-    folder: 'Pic of the committee together on stage',
     tone: 'yellow',
     files: [
-      'Copy of IMG_0805.JPG',
-      'Copy of IMG_0806.JPG',
-      'Copy of IMG_0807.JPG',
-      'Copy of IMG_0808.JPG',
-      'Copy of IMG_0809.JPG',
-      'Copy of IMG_0810.JPG',
-      'Copy of IMG_0811.JPG',
-      'Copy of IMG_0812.JPG',
+      `${first}/Pic of the committee together on stage/Copy of IMG_0805.JPG`,
+      `${first}/Pic of the committee together on stage/Copy of IMG_0806.JPG`,
+      `${first}/Pic of the committee together on stage/Copy of IMG_0807.JPG`,
+      `${first}/Pic of the committee together on stage/Copy of IMG_0808.JPG`,
+      `${first}/Pic of the committee together on stage/Copy of IMG_0809.JPG`,
+      `${first}/Pic of the committee together on stage/Copy of IMG_0810.JPG`,
+      `${first}/Pic of the committee together on stage/Copy of IMG_0811.JPG`,
+      `${first}/Pic of the committee together on stage/Copy of IMG_0812.JPG`,
+      `${second}/Committee/IMG_0797.JPG`,
     ],
   },
   {
     id: 'field',
-    folder: 'Random field shots',
     tone: 'ink',
     files: [
-      'Copy of 3H5A3586.JPG',
-      'Copy of 3H5A3596.JPG',
-      'Copy of 3H5A3600.JPG',
-      'Copy of 3H5A3680.JPG',
+      `${first}/Random field shots/Copy of 3H5A3586.JPG`,
+      `${first}/Random field shots/Copy of 3H5A3596.JPG`,
+      `${first}/Random field shots/Copy of 3H5A3600.JPG`,
+      `${first}/Random field shots/Copy of 3H5A3680.JPG`,
+      `${second}/Field shots/IMG_0017.JPG`,
+      `${second}/Field shots/IMG_9446.JPG`,
     ],
   },
 ] as const;
@@ -73,24 +76,22 @@ export type StemFestPhoto = {
 export const stemFestPhotos: StemFestPhoto[] = stemFestAlbums.flatMap((album) =>
   album.files.map((file, index) => ({
     id: `${album.id}-${index + 1}`,
-    src: `${STEM_FEST_ROOT}/${album.folder}/${file}`,
+    src: encodeURI(file),
     album: album.id,
   })),
 );
 
-/** Six frames that mix every chapter for the landing band preview. */
 const PREVIEW_IDS = [
-  'project-displays-5',
-  'esports-3',
-  'committee-3',
-  'field-1',
-  'committee-6',
-  'project-displays-8',
+  'project-displays-10',
+  'field-5',
+  'project-displays-3',
+  'esports-4',
+  'project-displays-11',
+  'field-6',
+  'project-displays-6',
+  'committee-9',
 ] as const;
 
-/**
- * The frames the landing band shows before sending readers to the full gallery.
- */
 export const stemFestPreview: StemFestPhoto[] = PREVIEW_IDS.flatMap((id) => {
   const photo = stemFestPhotos.find((entry) => entry.id === id);
   return photo ? [photo] : [];
