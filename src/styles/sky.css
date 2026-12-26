@@ -2,120 +2,163 @@ html {
   --sky-ink: #10192c;
   --sky-paper: #fffef7;
   --sky-line: #16213729;
-  scroll-padding-top: 64px;
+  --club-header: 76px;
+  scroll-padding-top: var(--club-header);
   .msc-header {
     background: var(--sky-paper);
     color: var(--sky-ink);
-    border-color: var(--sky-line);
+    border-bottom: 1.5px solid;
     backdrop-filter: none;
-    font: 600 15px var(--obs-sans);
+    font: 600 clamp(14px, 1.08vw, 17px) var(--obs-sans);
   }
   .msc-header:before,
-  .msc-brand__mark:after,
-  .msc-nav__link:after {
+  .msc-brand__mark:after {
     display: none;
   }
   .msc-header__inner {
-    gap: 0;
-    padding: 0;
-    min-height: 0;
-    max-width: none;
-    height: 64px;
+    gap: 1.5vw;
+    padding: 0 clamp(14px, 2.35vw, 46px);
+    min-height: var(--club-header);
+    max-width: 1820px;
+    margin-inline: auto;
   }
-  .msc-brand {
-    padding: 0 clamp(14px, 2.1vw, 40px);
-    display: flex;
-  }
+  .msc-brand,
   .msc-brand__inner {
+    display: flex;
+    align-items: center;
     color: inherit;
     gap: 10px;
   }
   .msc-brand__name {
-    font: 700 clamp(17px, 1.55vw, 26px) var(--obs-sans);
+    font: 700 clamp(17px, 1.5vw, 26px) var(--obs-sans);
     letter-spacing: -0.047em;
     display: block;
   }
   .msc-brand__mark {
     background: transparent url('/pixel/mark.png') center/contain no-repeat;
     font-size: 0;
-    width: 36px;
-    height: 36px;
+    width: 39px;
+    height: 39px;
     image-rendering: pixelated;
   }
-  .msc-nav {
-    flex: 1;
-    height: 100%;
-    gap: 0;
-  }
-  .msc-nav__link,
-  .msc-sky-join {
-    font: inherit;
-    color: inherit;
-    border-left: 1px solid var(--sky-line);
-    border-radius: 0;
+  .club-nav {
     display: flex;
     align-items: center;
-    padding: 0 clamp(12px, 1.8vw, 34px);
-    height: 100%;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-    transition: background 0.18s;
+    gap: clamp(3px, 0.42vw, 10px);
+    flex: 1;
   }
-  .msc-nav__link:has(+ .msc-account) {
-    border-right: 1px solid var(--sky-line);
-  }
-  .msc-account {
+  .club-nav > a:first-child,
+  .club-nav .msc-account {
     margin-left: auto;
-    gap: 9px;
   }
-  .msc-account:before {
-    content: '';
-    width: 16px;
-    height: 16px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%2310192c' stroke-width='2.2' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 22v-2c0-8 16-8 16 0v2'/%3E%3C/svg%3E");
-  }
-  .msc-sky-join {
-    background: var(--sky-ink);
-    color: white;
-    gap: 20px;
+  .msc-header nav a,
+  .club-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-height: 44px;
+    padding: 0 0.7em;
+    border-radius: 6px;
+    color: inherit;
+    font: inherit;
+    letter-spacing: -0.02em;
     text-decoration: none;
+    white-space: nowrap;
   }
-  .msc-menu {
-    margin-right: 14px;
+  .msc-header nav img {
+    width: 1.65em;
+    height: 1.5em;
+    object-fit: contain;
+    image-rendering: pixelated;
   }
-  .msc-menu__toggle {
-    border-radius: 4px;
-    font-family: inherit;
+  .msc-header nav a:is(:hover, [aria-current]) {
+    background: #d7eeff;
   }
-  @media (max-width: 1180px) {
-    .msc-nav {
+  .msc-header nav .msc-sky-join,
+  .club-toggle {
+    background: #ffcf56;
+    border: 2px solid;
+    box-shadow: 2px 3px;
+    padding-inline: 1.1em;
+    gap: 0.75em;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .msc-header nav .msc-sky-join:hover,
+  .club-toggle:hover {
+    background: #ffdd80;
+  }
+  .msc-header nav .msc-sky-join:active,
+  .club-toggle:active {
+    box-shadow: none;
+    translate: 2px 3px;
+  }
+  .club-toggle,
+  #club-menu {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .msc-brand__mark,
+    .msc-header nav img {
+      transition: transform 180ms ease;
+    }
+    .msc-brand:hover .msc-brand__mark {
+      transform: translate(3px, -3px);
+    }
+    .msc-header nav a:hover img {
+      transform: translateY(-3px) rotate(-8deg);
+    }
+  }
+  @media (max-width: 1160px) {
+    --club-header: 66px;
+    .club-nav {
       display: none;
     }
-    .msc-menu {
-      display: block;
+    .club-toggle {
+      display: flex;
+    }
+    #club-menu:popover-open {
+      display: grid;
+      position: fixed;
+      inset: calc(var(--club-header) + 10px) max(14px, 2.35vw) auto auto;
+      width: min(360px, 100vw - 28px);
+      max-height: calc(100dvh - var(--club-header) - 28px);
+      overflow: auto;
+      margin: 0;
+      padding: 12px;
+      border: 2px solid;
+      border-radius: 10px;
+      box-shadow: 4px 5px;
+      color: var(--sky-ink);
+      font: 600 17px var(--obs-sans);
+      background: var(--sky-paper);
+    }
+    #club-menu a:not(.msc-sky-join) {
+      justify-content: start;
+      gap: 14px;
+      min-height: 50px;
+    }
+    #club-menu .msc-account {
+      border-top: 1px solid var(--sky-line);
+    }
+    #club-menu .msc-account svg {
+      width: 1.65em;
+    }
+    #club-menu .msc-sky-join {
+      margin: 6px 3px 4px 0;
     }
   }
   @media (max-width: 560px) {
     .msc-brand__mark {
-      width: 29px;
-      height: 29px;
+      width: 30px;
+      height: 30px;
     }
     .msc-brand__inner {
       gap: 5px;
     }
-    .msc-header__inner {
-      height: 58px;
-    }
-    .msc-menu__toggle {
-      padding: 8px;
-    }
-  }
-  @media (hover: hover) {
-    .msc-nav__link:hover {
-      background: #ebf3ff;
-    }
-    .msc-sky-join:hover {
-      background: #253e69;
+    .club-toggle {
+      padding-inline: 10px;
     }
   }
 }
@@ -920,8 +963,7 @@ html {
 [data-art='media'] img {
   animation-duration: 3.5s;
 }
-#divisions article > :is(h2, .sky-label),
-.sky-fest {
+#divisions article > :is(h2, .sky-label) {
   text-align: center;
 }
 .sky-teams {
@@ -1057,32 +1099,241 @@ html {
   border-radius: 50%;
   outline: 1.5px solid;
 }
-#festival {
-  background: #cbe9ff;
-  view-timeline: --film;
-}
 .sky-fest {
+  display: grid;
+  grid-template-columns: 44% 50%;
+  gap: clamp(28px, 3vw, 52px) 6%;
+  isolation: isolate;
+  position: relative;
   overflow: hidden;
-  padding-inline: 0;
+  padding-inline: max(8vw, (100vw - 1320px) / 2);
+  background: linear-gradient(#91ceff, #c3e7ff 70%, #e4f4ff);
 }
-.sky-strip {
+.sky-fest::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  image-rendering: pixelated;
+  background:
+    url(/pixel/cloud0.png) -8vw 4% / 19vw auto no-repeat,
+    url(/pixel/cloud1.png) 42% 8% / 14vw auto no-repeat,
+    url(/pixel/cloud3.png) 111% 63% / 25vw auto no-repeat,
+    url(/pixel/cloud2.png) 38% 102% / 28vw auto no-repeat;
+}
+.sky-fest header {
+  align-self: end;
+}
+.sky-fest h2 {
+  font-size: min(10.9vw, 171px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  margin: 0 0 0 -0.04em;
+  white-space: nowrap;
+}
+.sky-fest h2 span {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: -0.22em;
+  rotate: -10deg;
+  font: 800 0.235em/1 var(--obs-mono);
+  letter-spacing: -0.065em;
+  padding: 0.29em 0.42em;
+  border: 2px solid;
+  border-radius: 0.15em;
+  background: #ffcf56;
+  box-shadow: 0.09em 0.12em;
+}
+.sky-fest h2 span::before {
+  content: '';
+  position: absolute;
+  bottom: 215%;
+  left: 77%;
+  width: 81%;
+  aspect-ratio: 56/48;
+  background: url(/pixel/trophy.png) center/contain no-repeat;
+  image-rendering: pixelated;
+  rotate: 22deg;
+}
+.sky-fest dl {
   display: flex;
-  overflow: auto;
-  gap: 1.8vw;
-  padding: 3vh 3vw 5vh;
+  margin-bottom: clamp(26px, 2.6vw, 44px);
+  font-size: clamp(13px, 1.1vw, 18px);
 }
-.sky-strip img {
-  flex: none;
-  width: clamp(250px, 27vw, 560px);
-  height: auto;
+.sky-fest dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+.sky-fest dl > div + div {
+  border-left: 1px solid #10192c4d;
+  padding-left: min(2.1vw, 34px);
+  margin-left: min(2.1vw, 34px);
+}
+.sky-fest dd {
+  font-size: clamp(26px, 2.6vw, 42px);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.sky-fest .sky-button {
+  width: fit-content;
+}
+.fest-album {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  margin: 4% 4% 0;
+  position: relative;
+  isolation: isolate;
+}
+.fest-album::before,
+.fest-album::after,
+.fest-album .fest-print {
+  border: 2px solid var(--sky-ink);
+  box-shadow:
+    3px 4px var(--sky-ink),
+    0 12px 20px #13284821;
+  border-radius: 4px;
+}
+.fest-album::before,
+.fest-album::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1.26;
+  background: #ff875e;
+  rotate: 7deg;
+  z-index: -1;
+}
+.fest-album::after {
+  background: var(--sky-paper);
+  rotate: -6deg;
+}
+.fest-album .fest-print {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 2.7% 2.7% 0;
+  rotate: 2deg;
+  background: var(--sky-paper);
+  color: var(--sky-ink);
+  touch-action: pan-y pinch-zoom;
+  cursor: zoom-in;
+  transition: transform 0.25s;
+}
+.fest-print::before {
+  content: '';
+  position: absolute;
+  width: 27%;
+  height: 9%;
+  top: -5%;
+  left: 36%;
+  background: #ffdc76eb;
+  rotate: -5deg;
+  z-index: 1;
+}
+.fest-print img {
+  width: 100%;
+  aspect-ratio: 1.5;
   object-fit: cover;
-  aspect-ratio: 1.35;
-  border: 10px solid white;
-  transform: rotate(-4deg);
-  box-shadow: 0 6px 12px #0d20331c;
+  background: #deebf1;
+  animation: fest-deal 0.32s ease-out;
 }
-.sky-strip img:nth-child(even) {
-  transform: rotate(4deg);
+@keyframes fest-deal {
+  from {
+    opacity: 0.3;
+    transform: translateY(-3%) rotate(-2deg);
+  }
+}
+.fest-print span,
+.fest-album figcaption {
+  display: flex;
+  align-items: center;
+}
+.fest-print span {
+  gap: 0.7em;
+  padding: 3% 0;
+  font: 600 clamp(13px, 1.25vw, 20px)/1.2 var(--obs-sans);
+  letter-spacing: -0.025em;
+  text-align: left;
+}
+.fest-print span::before {
+  content: '';
+  width: 1.7em;
+  aspect-ratio: 1.2;
+  flex-shrink: 0;
+  background: url(/pixel/camera.svg) center/contain no-repeat;
+}
+.fest-print svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.fest-album figcaption {
+  justify-content: center;
+  margin-top: 10%;
+  gap: 20px;
+  font: 600 14px var(--obs-mono);
+}
+.fest-album figcaption button {
+  color: var(--sky-ink);
+  background: var(--sky-paper);
+  border: 1.5px solid;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font: 500 23px/1 var(--obs-sans);
+  box-shadow: 1px 2px;
+  transition: background 0.18s;
+}
+@media (hover: hover) {
+  .fest-album figcaption button:hover {
+    background: #ffcf56;
+  }
+  .fest-print:hover {
+    transform: rotate(-2deg) translateY(-1%);
+  }
+}
+@media (max-width: 760px) {
+  .sky-fest {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 52px 6vw;
+    gap: 32px;
+  }
+  .sky-fest::before {
+    background-position:
+      -12vw 12%,
+      108% 18%,
+      111% 68%,
+      -5vw 99%;
+    background-size:
+      34vw auto,
+      27vw auto,
+      35vw auto,
+      36vw auto;
+  }
+  .sky-fest h2 {
+    font-size: min(21vw, 112px);
+  }
+  .sky-fest h2 span::before {
+    left: 100%;
+  }
+  .fest-album {
+    grid-area: auto;
+    width: min(91%, 490px);
+    justify-self: center;
+  }
+  .sky-fest dl {
+    justify-content: center;
+  }
+  .sky-fest dl > div + div {
+    padding-left: 5vw;
+    margin-left: 5vw;
+  }
+  .sky-fest .sky-button {
+    margin-inline: auto;
+  }
 }
 #journal .sprite {
   order: 1;
@@ -1177,14 +1428,6 @@ html {
     transform: perspective(800px) rotateX(-70deg) rotate(-6deg);
   }
 }
-@keyframes photo-trip {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(100vw - 100%));
-  }
-}
 @keyframes pop-up {
   from {
     transform: translateY(38%);
@@ -1238,35 +1481,6 @@ html {
     }
     .sky-gate i + i {
       animation-range: entry 45% entry 100%;
-    }
-    @media (min-height: 630px) {
-      #festival {
-        height: 210svh;
-      }
-      .sky-fest {
-        position: sticky;
-        top: 64px;
-        height: calc(100svh - 64px);
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        justify-content: center;
-        padding: 0;
-      }
-      .sky-fest h2 {
-        margin-bottom: 1vh;
-      }
-      .sky-strip {
-        overflow: visible;
-        width: max-content;
-        align-self: flex-start;
-        animation: photo-trip linear both;
-        animation-timeline: --film;
-        animation-range: contain 0% contain 94%;
-      }
-      .sky-strip img {
-        width: clamp(270px, 32vw, 52svh);
-      }
     }
   }
 }
@@ -1382,6 +1596,7 @@ html {
 }
 .foot-line {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 20px;
   justify-content: space-between;
@@ -1391,6 +1606,7 @@ html {
   font-size: 15px;
 }
 .foot-line small {
+  margin-right: auto;
   font-size: 14px;
 }
 .foot-line a {
@@ -1423,12 +1639,15 @@ html {
     grid-column: 1/-1;
   }
   .foot-line {
+    justify-content: flex-start;
+    gap: 12px 18px;
     margin-top: 30px;
   }
   .msc-footer {
     padding-bottom: 54vw;
   }
   .foot-line small {
+    flex-basis: 100%;
     font-size: 12px;
   }
 }

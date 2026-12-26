@@ -4,7 +4,9 @@ import { useTranslations } from 'next-intl';
 import { useState, useSyncExternalStore } from 'react';
 
 // The preview can display the scene before React has attached its handlers.
-const subscribe = () => () => {};
+const subscribe = () => () => {
+  // The hydration snapshot has no external listener to release.
+};
 
 function Flock() {
   return (

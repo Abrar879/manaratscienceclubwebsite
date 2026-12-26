@@ -24,6 +24,8 @@
     "footer_explore": "Explore",
     "footer_contact": "Find us",
     "menu": "Menu",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
     "footer_top": "Back to top",
     "footer_club": "Club",
     "footer_note": "Made by students, for the curious.",
@@ -128,7 +130,20 @@
     "members": "Meet the members",
     "cursor": "View",
     "skip": "Skip",
-    "festival_count": "Frame {n} of 8",
+    "festival_display": "STEM<br></br>FEST <year>2026</year>",
+    "festival_previous": "Previous photograph",
+    "festival_next": "Next photograph",
+    "festival_open": "Enlarge photograph: {caption}",
+    "festival_photos": {
+      "project-displays-10": "A closer look at the model forest",
+      "field-5": "A full house in the courtyard",
+      "project-displays-3": "Exploring the DNA double helix",
+      "esports-4": "Esports on the big screen",
+      "project-displays-11": "The robotics team at work",
+      "field-6": "A walk through the stalls",
+      "project-displays-6": "Putting a prototype to the test",
+      "committee-9": "The team behind STEM Fest"
+    },
     "later": "Event details",
     "recap": {
       "forms": "Registration forms",
@@ -210,7 +225,7 @@
   },
   "StemFestPage": {
     "meta_title": "STEM Fest 2026 recap",
-    "meta_description": "The STEM Fest 2026 recap: 804 forms, 1,196 entries, 89 schools, a 72% turnout, and 24 photographs from the two-day festival at Manarat Dhaka International School and College.",
+    "meta_description": "The STEM Fest 2026 recap: 804 forms, 1,196 entries, 89 schools, a 72% turnout, and 30 photographs from the two-day festival at Manarat Dhaka International School and College.",
     "eyebrow": "STEM Fest 2026 · The recap",
     "title": "The festival that outgrew its own paperwork.",
     "lede": "Fourteen days of forms, two days in the hall, and the numbers that only made sense once the queue started moving.",
@@ -448,12 +463,65 @@
     "meta_description": "Create a Manarat Science Club member account."
   },
   "NotFoundPage": {
-    "eyebrow": "404 · Signal lost",
-    "title": "This page drifted out of orbit.",
-    "lede": "The link may be old, or the page may have moved. Try the member directory or the journal instead.",
-    "home": "Back to home",
-    "members": "Members",
-    "journal": "Journal"
+    "eyebrow": "404 · Page not found",
+    "title": "Lost in orbit.",
+    "lede": "We couldn’t find that page. The link may be out of date, or the page may have moved.",
+    "home": "Back to home"
+  },
+  "PolicyPage": {
+    "updated": "Last updated · 25 December 2026",
+    "contents": "On this page",
+    "contact": "Contact the club at",
+    "privacy_intro": "How Manarat Science Club uses your information when you join, sign up for events or appear in club photos.",
+    "terms_intro": "The ground rules for using the Manarat Science Club website, sharing your work and taking part in events.",
+    "information": {
+      "title": "Information we collect",
+      "text": "You can browse public pages without an account. When you register, we collect your name and email address and store a hash of your password. Your profile and club applications may include your class, section, phone number, division, interests, biography and photo. We also receive answers and files you submit through forms."
+    },
+    "use": {
+      "title": "How we use it",
+      "text": "We use your details to manage your account, review applications, coordinate volunteers and contact you about club activities. Club organisers may use registration and attendance records to run events and report totals, such as how many schools took part."
+    },
+    "photos": {
+      "title": "Public profiles and photos",
+      "text": "The member directory, gallery, journal and event recaps are public. They can include student names, roles, portraits, project work and event photos. People outside the school can view and save these materials. If you or your child appear in a photo you want removed, send us the page link and a description of the photo."
+    },
+    "storage": {
+      "title": "Access and storage",
+      "text": "Club staff who manage accounts, forms and activities can access relevant records. Hosting, database and file storage providers process data to run this site. We use Tigris to store images. Account and activity records may remain on file after an event, and public recaps may stay in the club archive."
+    },
+    "cookies": {
+      "title": "Cookies and sign-in",
+      "text": "When you sign in, we set a cookie called msc_session so the site can recognise you for up to 14 days. Sign out when you finish on a shared device. Blocking this cookie prevents you from staying signed in."
+    },
+    "requests": {
+      "title": "Your choices",
+      "text": "You can edit your profile after signing in. To ask what we hold, correct a record or request deletion, email us with the relevant account or activity. Parents and guardians can contact us on a student’s behalf. We may need to confirm your identity first. Never send a password by email."
+    },
+    "accounts": {
+      "title": "Using your account",
+      "text": "These terms apply when you use the club website. Give accurate details, use your own account and keep your password private. Tell us if someone else gains access. If you are under 18, review these terms with a parent or guardian and get their permission before registering."
+    },
+    "conduct": {
+      "title": "Respecting others",
+      "text": "Follow school rules and treat students, volunteers and staff with respect. Do not impersonate anyone, harass others, share private information without permission, send spam or interfere with the website. We may remove submissions or restrict account access to protect the community."
+    },
+    "events": {
+      "title": "Membership and events",
+      "text": "Sending an application does not guarantee membership, a volunteer role or a place at an event. Check the eligibility rules, deadlines and confirmation for each activity. Follow the organisers’ safety instructions and ask a teacher before using unfamiliar equipment."
+    },
+    "content": {
+      "title": "Photos and project work",
+      "text": "Only submit work you created or have permission to share. You keep ownership of your work. If you submit it for publication, you allow the club to display it on this site for that purpose. Ask the creator before republishing a project, article or photo, and get permission from anyone pictured."
+    },
+    "availability": {
+      "title": "Changes to activities",
+      "text": "Event dates, venues and availability can change. Check the latest club announcement before travelling. External websites linked from our pages have their own terms and privacy practices."
+    },
+    "changes": {
+      "title": "Updates and questions",
+      "text": "We may update these terms as club activities and site features change. The date above shows when we last revised them. Contact us if you have questions about a rule or want to report a problem."
+    }
   },
   "AuthForm": {
     "aside_eyebrow": "Manarat Science Club",
@@ -491,6 +559,8 @@
   "AdminNav": {
     "aria": "Admin sections",
     "menu": "Menu",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
     "account": "Signed-in account",
     "overview": "Overview",
     "members": "Members",

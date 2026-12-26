@@ -1,9 +1,5 @@
-import { existsSync } from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stemFestAlbums, stemFestPhotos, stemFestPreview } from '@/data/stemfest';
-
-const assetPath = (src: string) => path.join(process.cwd(), 'public', src.replace(/^\//u, ''));
 
 describe('STEM Fest photo archive', () => {
   it('keeps photograph ids and sources unique', () => {
@@ -17,7 +13,6 @@ describe('STEM Fest photo archive', () => {
     const albumIds = new Set<string>(stemFestAlbums.map((album) => album.id));
     for (const photo of stemFestPhotos) {
       expect(albumIds.has(photo.album)).toBeTruthy();
-      expect(photo.src).toMatch(/^\/stemfestpictures\/.+\.JPG$/u);
     }
     for (const album of stemFestAlbums) {
       expect(album.files.length).toBeGreaterThan(0);
@@ -25,13 +20,17 @@ describe('STEM Fest photo archive', () => {
     }
   });
 
-  it('resolves every photograph to a bundled asset', () => {
+  it('uses encoded public Tigris URLs for both festival folders', () => {
     for (const photo of stemFestPhotos) {
-      expect(existsSync(assetPath(photo.src))).toBeTruthy();
+      const url = new URL(photo.src);
+      expect(url.origin).toBe('https://msc-public.t3.tigrisfiles.io');
+      expect(url.pathname).toMatch(/^\/stemfest\/drive-download-[^/]+\/[^/]+\/[^/]+\.JPG$/u);
+      expect(url.href).toBe(photo.src);
     }
   });
 
   it('previews real photographs from every chapter', () => {
+    expect(stemFestPreview).toHaveLength(8);
     const ids = new Set(stemFestPhotos.map((photo) => photo.id));
     const albums = new Set(stemFestAlbums.map((album) => album.id));
     for (const photo of stemFestPreview) {
